@@ -4,8 +4,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
+import coil3.compose.AsyncImage
+import coil3.network.NetworkHeaders
+import coil3.network.httpHeaders
+import coil3.request.ImageRequest
 import kz.ruccola.food.api.TokenProvider
 
 @Composable
@@ -20,7 +22,7 @@ actual fun AsyncImage(
             .data(model)
             .apply {
                 TokenProvider.token?.let {
-                    addHeader("Authorization", "Bearer $it")
+                    httpHeaders(NetworkHeaders.Builder().set("Authorization", "Bearer $it").build())
                 }
             }
             .build()

@@ -18,7 +18,7 @@ private const val ADMIN_DB = "postgres"
 
 object PostgresTestContainer {
     private val container: PostgreSQLContainer by lazy {
-        PostgreSQLContainer(DockerImageName.parse("postgres:18"))
+        PostgreSQLContainer(DockerImageName.parse("postgres:19"))
             .withDatabaseName(PRIMARY_DB)
             .withUsername("food")
             .withPassword("food")
